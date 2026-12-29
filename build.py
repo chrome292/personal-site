@@ -165,7 +165,7 @@ PROBLEMS = [
 # (period, company, role, location, summary, bullets)
 ROLES = [
     ("Nov 2026 – Present", "Presence, a PLTFRM Company", "Sales Representative, Natural Grocery", "Maryland, DC, Virginia and North Carolina",
-     "Sales representative for natural grocery, covering Maryland, Washington, DC, Virginia and North Carolina.", []),
+     "Natural grocery sales across a territory that covers Maryland, DC, Virginia and North Carolina.", []),
     ("Dec 2025 – Oct 2026", "Altria Group Distribution Company", "Retail Merchandising Associate", "Baltimore area",
      "Covered about 570 stores across the Baltimore metro and nearby Maryland counties, including 7-Eleven, Royal Farms, Wawa, Walgreens and Food Lion.", [
         "Built a route model using geographic clustering and shortest-path solving. It cut total territory driving by 54% and let me fit more stores into a day.",
@@ -265,7 +265,7 @@ def page_home():
   <div class="hero-text enter">
     <div class="eyebrow">Field sales · Merchandising · Marketing · Analytics</div>
     <h1>Conor Maloney</h1>
-    <p class="hero-intro">I've worked in cafés, field sales and retail merchandising since 2015. Today I'm a sales representative in natural grocery for Presence, a PLTFRM company, covering Maryland, DC, Virginia and North Carolina. Before that I covered about 570 stores across Maryland for Altria. I like being out with customers, and I like knowing whether the work is paying off. When a process wastes time, I build something to fix it.</p>
+    <p class="hero-intro">I've worked in cafés, field sales and retail merchandising since 2015. Now I'm in natural grocery sales with Presence, a PLTFRM company, covering Maryland, DC, Virginia and North Carolina. Before that I covered about 570 stores across Maryland for Altria. I like being out with customers, and I like knowing whether the work is paying off. When a process wastes time, I build something to fix it.</p>
     <div class="actions">
       <a class="btn" href="/experience/">Experience</a>
       <a class="btn-outline" href="/about/">About me</a>
@@ -423,7 +423,7 @@ def page_about():
       <p class="body-lg">I studied music and theatre at Washington College, and I still make music.</p>
       <p class="body-lg">After college I spent seven years running the front of house at a bakery café in Chestertown, then managed beverage programs in Baltimore. From there I moved into field sales, selling payment systems to small businesses. Then I worked in retail merchandising for Altria, covering about 570 stores across Maryland.</p>
       <p class="body-lg">That's where I started building my own tools. Planning a day across hundreds of stores is a scheduling problem, so I treated it like one. I wrote a route model that cut my driving by 54% and built <a class="inline-link" href="/work/visittracker/">VisitTracker</a>, an app that logged my store visits on its own. Neither was part of the job.</p>
-      <p class="body-lg">Today I'm a sales representative in natural grocery for Presence, a PLTFRM company, covering Maryland, DC, Virginia and North Carolina.</p>
+      <p class="body-lg">Now I'm back in sales, this time in natural grocery with Presence, a PLTFRM company. My territory runs across Maryland, DC, Virginia and North Carolina.</p>
       <p class="body-lg">In every job I've paid attention to the small stuff: how people move through a store, which displays get picked up, where time gets wasted. Then I fix what I can.</p>
     </div>
     <a class="arrow-link" href="/experience/">See my work history →</a>
@@ -450,7 +450,7 @@ def page_contact():
     items += "".join(f'<li><a href="{u}" rel="me noopener" target="_blank">{n} ↗</a></li>' for n, u in LINKS)
     path = "/contact/"
     return head("Contact Conor Maloney",
-                "Get in touch with Conor Maloney, a Baltimore-based field sales and merchandising professional.",
+                "Get in touch with Conor Maloney in Baltimore, MD. Email is the fastest way to reach him.",
                 path, page_ld(path, "Contact Conor Maloney", "ContactPage", {"mainEntity": {"@id": PERSON_ID}})) + header("Contact") + f"""
 <div class="wrap contact enter">
   <div class="eyebrow">Contact</div>
