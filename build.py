@@ -14,7 +14,7 @@ from html import escape as e
 # ---------------------------------------------------------------- config
 SITE = "https://conormaloney.me"          # canonical origin, no trailing slash
 EMAIL = "conormaloney29@gmail.com"
-LASTMOD = "2026-10-20"
+LASTMOD = "2026-12-29"
 # Outbound profiles. Shown in the footer + contact page and used as schema.org sameAs.
 # Add more profiles here, e.g. ("Instagram", "https://instagram.com/USERNAME").
 LINKS = [
@@ -124,6 +124,7 @@ def phone(name, alt, cls="", w=560, h=1218, lazy=True):
 
 # ---------------------------------------------------------------- content
 HOME_ROLES = [
+    ("2026 – Present", "Presence, a PLTFRM Company", "Sales Representative, Natural Grocery"),
     ("2025 – 2026", "Altria Group Distribution Co.", "Retail Merchandising Associate"),
     ("2025", "Merchant Processing Solutions", "Sales Representative"),
     ("2024 – 2025", "Shift4", "Solutions Specialist"),
@@ -163,6 +164,8 @@ PROBLEMS = [
 
 # (period, company, role, location, summary, bullets)
 ROLES = [
+    ("Nov 2026 – Present", "Presence, a PLTFRM Company", "Sales Representative, Natural Grocery", "Maryland, DC, Virginia and North Carolina",
+     "Sales representative for natural grocery, covering Maryland, Washington, DC, Virginia and North Carolina.", []),
     ("Dec 2025 – Oct 2026", "Altria Group Distribution Company", "Retail Merchandising Associate", "Baltimore area",
      "Covered about 570 stores across the Baltimore metro and nearby Maryland counties, including 7-Eleven, Royal Farms, Wawa, Walgreens and Food Lion.", [
         "Built a route model using geographic clustering and shortest-path solving. It cut total territory driving by 54% and let me fit more stores into a day.",
@@ -228,6 +231,8 @@ PERSON = {
     "email": "mailto:" + EMAIL,
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "Washington College"},
     "address": {"@type": "PostalAddress", "addressLocality": "Baltimore", "addressRegion": "MD", "addressCountry": "US"},
+    "jobTitle": "Sales Representative, Natural Grocery",
+    "worksFor": {"@type": "Organization", "name": "Presence, a PLTFRM Company"},
     "description": "Field sales and retail merchandising professional in Baltimore, MD. Builds his own tools, including VisitTracker, an iPhone app that logs store visits automatically.",
     "knowsAbout": ["Field sales", "Merchandising", "Route optimization", "Sales", "Data analytics", "Salesforce", "Swift", "Specialty coffee"],
     "sameAs": [u for _, u in LINKS],
@@ -260,7 +265,7 @@ def page_home():
   <div class="hero-text enter">
     <div class="eyebrow">Field sales · Merchandising · Marketing · Analytics</div>
     <h1>Conor Maloney</h1>
-    <p class="hero-intro">I've worked in cafés, field sales and retail merchandising since 2015. Most recently I covered about 570 stores across Maryland for Altria. I like being out with customers, and I like knowing whether the work is paying off. When a process wastes time, I build something to fix it.</p>
+    <p class="hero-intro">I've worked in cafés, field sales and retail merchandising since 2015. Today I'm a sales representative in natural grocery for Presence, a PLTFRM company, covering Maryland, DC, Virginia and North Carolina. Before that I covered about 570 stores across Maryland for Altria. I like being out with customers, and I like knowing whether the work is paying off. When a process wastes time, I build something to fix it.</p>
     <div class="actions">
       <a class="btn" href="/experience/">Experience</a>
       <a class="btn-outline" href="/about/">About me</a>
@@ -381,17 +386,17 @@ def page_work():
 def page_experience():
     roles = ""
     for period, co, role, loc, summary, bullets in ROLES:
-        d = (f'<p class="body">{e(summary)}</p>' if summary else "") + "<ul>" + "".join(f"<li>{e(b)}</li>" for b in bullets) + "</ul>"
+        d = (f'<p class="body">{e(summary)}</p>' if summary else "") + ("<ul>" + "".join(f"<li>{e(b)}</li>" for b in bullets) + "</ul>" if bullets else "")
         roles += f'<li class="role"><div class="period">{e(period)}</div><div class="who"><h2>{e(co)}</h2><div class="title">{e(role)}</div><div class="loc">{e(loc)}</div></div><div class="desc">{d}</div></li>'
     also = "".join(
         f'<li><strong>{e(co)},</strong> {e(role)} · {e(loc)}{" · " + e(dates) if dates else ""}. {e(desc)}</li>'
         for co, role, loc, dates, desc in ALSO)
     path = "/experience/"
     return head("Work History — Conor Maloney",
-                "Conor Maloney's work history since 2015: retail merchandising at Altria, field sales at Shift4, Merchant Processing Solutions and BDS Connected Solutions, and café management in Baltimore and Chestertown, MD.",
+                "Conor Maloney's work history since 2015: natural grocery sales at Presence, a PLTFRM company, retail merchandising at Altria, field sales at Shift4, Merchant Processing Solutions and BDS Connected Solutions, and café management in Baltimore and Chestertown, MD.",
                 path, page_ld(path, "Work History — Conor Maloney", "ProfilePage", {"mainEntity": {"@id": PERSON_ID}})) + header("Experience") + f"""
 <div class="wrap page-head enter" style="gap:24px;padding-bottom:64px">
-  <div class="eyebrow">Experience · 2015 – 2026</div>
+  <div class="eyebrow">Experience · Since 2015</div>
   <h1 class="display">Work history</h1>
   <p class="body-lg" style="font-size:19px;line-height:1.55;max-width:640px">Cafés first, then field sales and retail merchandising. Newest first.</p>
 </div>
@@ -407,7 +412,7 @@ def page_about():
     skills = "".join(f'<li><h3 class="kicker">{e(g)}</h3><p>{e(i)}</p></li>' for g, i in SKILLS)
     path = "/about/"
     return head("About Conor Maloney",
-                "Washington College music and theatre graduate and former Altria merchandiser who covered about 570 stores across Maryland and built his own tools to do it.",
+                "Washington College music and theatre graduate, now in natural grocery sales at Presence. Before that he covered about 570 stores across Maryland for Altria and built his own tools to do it.",
                 path, page_ld(path, "About Conor Maloney", "AboutPage", {"mainEntity": {"@id": PERSON_ID}})) + header("About") + f"""
 <div class="wrap about section-last">
   <div class="about-text enter">
@@ -416,8 +421,9 @@ def page_about():
     <p class="lede-serif" style="max-width:680px">I like problems that are part creative and part logistics. A messy process to clean up. A route to plan. A display that isn't selling.</p>
     <div class="stack" style="gap:20px;max-width:640px">
       <p class="body-lg">I studied music and theatre at Washington College, and I still make music.</p>
-      <p class="body-lg">After college I spent seven years running the front of house at a bakery café in Chestertown, then managed beverage programs in Baltimore. From there I moved into field sales, selling payment systems to small businesses. Most recently I worked in retail merchandising for Altria, covering about 570 stores across Maryland.</p>
+      <p class="body-lg">After college I spent seven years running the front of house at a bakery café in Chestertown, then managed beverage programs in Baltimore. From there I moved into field sales, selling payment systems to small businesses. Then I worked in retail merchandising for Altria, covering about 570 stores across Maryland.</p>
       <p class="body-lg">That's where I started building my own tools. Planning a day across hundreds of stores is a scheduling problem, so I treated it like one. I wrote a route model that cut my driving by 54% and built <a class="inline-link" href="/work/visittracker/">VisitTracker</a>, an app that logged my store visits on its own. Neither was part of the job.</p>
+      <p class="body-lg">Today I'm a sales representative in natural grocery for Presence, a PLTFRM company, covering Maryland, DC, Virginia and North Carolina.</p>
       <p class="body-lg">In every job I've paid attention to the small stuff: how people move through a store, which displays get picked up, where time gets wasted. Then I fix what I can.</p>
     </div>
     <a class="arrow-link" href="/experience/">See my work history →</a>
