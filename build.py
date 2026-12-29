@@ -91,7 +91,7 @@ def footer(show_cta=True):
       <div class="eyebrow">Get in touch</div>
       <a class="mail" href="mailto:{EMAIL}">{EMAIL} ↗</a>
     </div>
-    <div class="where">Based in Baltimore. Open to roles in Baltimore and Washington, DC.</div>
+    <div class="where">Based in Baltimore, MD.</div>
   </div>
 </section>
 """ if show_cta else ""
@@ -450,15 +450,15 @@ def page_contact():
     items += "".join(f'<li><a href="{u}" rel="me noopener" target="_blank">{n} ↗</a></li>' for n, u in LINKS)
     path = "/contact/"
     return head("Contact Conor Maloney",
-                "Get in touch with Conor Maloney about field sales, merchandising, marketing and analytics roles in Baltimore and Washington, DC.",
+                "Get in touch with Conor Maloney, a Baltimore-based field sales and merchandising professional.",
                 path, page_ld(path, "Contact Conor Maloney", "ContactPage", {"mainEntity": {"@id": PERSON_ID}})) + header("Contact") + f"""
 <div class="wrap contact enter">
   <div class="eyebrow">Contact</div>
   <h1 class="display">Get in touch</h1>
-  <p style="font-size:clamp(18px,1.8vw,22px);line-height:1.5;color:var(--ink-2);max-width:620px;text-wrap:pretty">I'm looking for field sales, merchandising, marketing and analytics roles in Baltimore or Washington, DC. Email is the fastest way to reach me.</p>
+  <p style="font-size:clamp(18px,1.8vw,22px);line-height:1.5;color:var(--ink-2);max-width:620px;text-wrap:pretty">Email is the fastest way to reach me.</p>
   <a class="big-mail" href="mailto:{EMAIL}">{EMAIL} ↗</a>
   <ul class="elsewhere">{items}</ul>
-  <div style="font-size:15px;color:var(--muted)">Based in Baltimore. Open to roles in DC.</div>
+  <div style="font-size:15px;color:var(--muted)">Based in Baltimore, MD.</div>
 </div>
 """ + footer(show_cta=False)
 
